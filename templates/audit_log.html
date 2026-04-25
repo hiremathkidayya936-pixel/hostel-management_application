@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_shield_check %}
+{% block title %}Audit Log — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header"><h2>{{ icon_shield_check(20) }} Audit Log</h2></div>
+    {% if logs %}
+    <div class="log-list">
+        {% for l in logs %}
+        <div class="log-item">
+            <span class="log-action">{{ l[3] }}</span>
+            <span class="log-details">{{ l[4] }} <span style="color:var(--text-muted);font-size:.75rem;">— {{ l[1] }} ({{ l[2] }})</span></span>
+            <span class="log-meta">{{ l[7] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_shield_check(48) }}</div><p>No audit logs yet.</p></div>{% endif %}
+</div>
+{% endblock %}

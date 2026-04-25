@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_clipboard, icon_check_circle, icon_plus %}
+{% block title %}Installments — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container" style="max-width:700px;">
+    <div class="page-header">
+        <h2>{{ icon_clipboard(20) }} Installment Plan</h2>
+    </div>
+    <p style="color:var(--text-secondary);margin-bottom:20px;">Student: <strong>{{ student[0] }}</strong> · Room {{ student[2] }} · Total Fee: <strong>₹{{ "{:,}".format(fee[0]) if fee else 'N/A' }}</strong></p>
+
+    {% if not plans %}
+    <div class="section-card">
+        <h3>{{ icon_plus(16) }} Create Installment Plan</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="create">
+            <div class="form-row">
+                <div class="form-group"><label for="total">Total Amount (₹)</label><input type="number" id="total" name="total" value="{{ fee[0] if fee else 0 }}" required></div>
+                <div class="form-group"><label for="parts">Number of Parts</label><select id="parts" name="parts"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></div>
+            </div>
+            <div class="form-group"><label for="start_date">Start Date</label><input type="date" id="start_date" name="start_date" required></div>
+            <button type="submit" class="btn btn-primary">{{ icon_plus(14) }} Create Plan</button>
+        </form>
+    </div>
+    {% else %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>#</th><th>Amount</th><th>Due Date</th><th>Status</th><th>Paid Date</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for p in plans %}
+            <tr>
+                <td>{{ p[1] }}</td>
+                <td class="amount-cell">₹{{ "{:,}".format(p[2]) }}</td>
+                <td>{{ p[3] }}</td>
+                <td><span class="status-badge {{ 'paid' if p[4]=='Paid' else 'pending' }}"><span class="status-dot"></span>{{ p[4] }}</span></td>
+                <td>{{ p[5] or '—' }}</td>
+                <td>
+                    {% if p[4] != 'Paid' %}
+                    <form method="POST" style="display:inline;"><input type="hidden" name="action" value="pay"><input type="hidden" name="inst_id" value="{{ p[0] }}"><button class="btn btn-sm btn-success" type="submit">{{ icon_check_circle(12) }} Pay</button></form>
+                    {% else %}—{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+    <a href="/student/{{ id }}" class="btn btn-secondary" style="margin-top:16px;">← Back to Student</a>
+</div>
+{% endblock %}

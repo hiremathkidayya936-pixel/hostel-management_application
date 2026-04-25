@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_megaphone, icon_plus, icon_trash %}
+{% block title %}Notices — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_megaphone(20) }} Notice Board</h2>
+        {% if session.user_role in ['admin', 'warden'] %}<a href="/notices/new" class="btn btn-primary btn-sm">{{ icon_plus(14) }} Post Notice</a>{% endif %}
+    </div>
+
+    {% if notices %}
+    <div class="notice-list">
+        {% for n in notices %}
+        <div class="notice-card">
+            <div class="notice-top">
+                <h3>{{ n[1] }}</h3>
+                {% if session.user_role == 'admin' %}<a href="/notices/delete/{{ n[0] }}" class="btn-icon delete" onclick="return confirm('Delete this notice?')">{{ icon_trash(14) }}</a>{% endif %}
+            </div>
+            <p class="notice-content">{{ n[2] }}</p>
+            <div class="notice-meta">Posted by <strong>{{ n[4] }}</strong> · {{ n[3] }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">{{ icon_megaphone(48) }}</div><p>No notices posted yet.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

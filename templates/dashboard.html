@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_dashboard, icon_users, icon_rupee, icon_clock, icon_door, icon_file_text, icon_megaphone, icon_trending_up, icon_alert_triangle, icon_plus %}
+{% block title %}Dashboard — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_dashboard(20) }} Dashboard</h2>
+        {% if role in ['admin', 'warden'] %}
+        <a href="/add_student" class="btn btn-primary btn-sm">{{ icon_plus(14) }} Add Student</a>
+        {% endif %}
+    </div>
+
+    {% if role in ['admin', 'warden'] %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">{{ icon_users(24) }}</div>
+            <div class="stat-value">{{ stats.total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-green)">{{ icon_rupee(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-green)">₹{{ "{:,}".format(stats.total_collected) }}</div>
+            <div class="stat-label">Collected</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-yellow)">{{ icon_clock(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-yellow)">₹{{ "{:,}".format(stats.total_pending) }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-purple)">{{ icon_door(24) }}</div>
+            <div class="stat-value">{{ stats.available_rooms }}/{{ stats.total_rooms }}</div>
+            <div class="stat-label">Rooms Available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-red)">{{ icon_file_text(24) }}</div>
+            <div class="stat-value">{{ stats.open_complaints }}</div>
+            <div class="stat-label">Open Complaints</div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <h3>{{ icon_users(16) }} Recent Students</h3>
+        {% if stats.recent_students %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Name</th><th>Room</th><th>Fee</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for s in stats.recent_students %}
+                <tr>
+                    <td class="name-cell"><a href="/student/{{ s[0] }}" style="color:inherit">{{ s[1] }}</a></td>
+                    <td>{{ s[2] }}</td>
+                    <td class="amount-cell">₹{{ "{:,}".format(s[3]) }}</td>
+                    <td><span class="status-badge {{ 'paid' if s[4]=='Paid' else 'pending' }}"><span class="status-dot"></span>{{ s[4] }}</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}<p style="color:var(--text-muted);font-size:.9rem;">No students yet.</p>{% endif %}
+    </div>
+
+    <div class="section-card">
+        <h3>{{ icon_file_text(16) }} Recent Complaints</h3>
+        {% if stats.recent_complaints %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Subject</th><th>By</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>
+                {% for c in stats.recent_complaints %}
+                <tr>
+                    <td class="name-cell">{{ c[1] }}</td>
+                    <td>{{ c[4] }}</td>
+                    <td><span class="status-badge {{ c[2] }}"><span class="status-dot"></span>{{ c[2] }}</span></td>
+                    <td>{{ c[3] }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}<p style="color:var(--text-muted);font-size:.9rem;">No complaints yet.</p>{% endif %}
+    </div>
+
+    {% else %}
+    <!-- Student dashboard -->
+    <div class="section-card">
+        <h3>{{ icon_file_text(16) }} My Complaints</h3>
+        {% if stats.my_complaints %}
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Subject</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>
+                {% for c in stats.my_complaints %}
+                <tr>
+                    <td class="name-cell">{{ c[1] }}</td>
+                    <td><span class="status-badge {{ c[2] }}"><span class="status-dot"></span>{{ c[2] }}</span></td>
+                    <td>{{ c[3] }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}<p style="color:var(--text-muted);font-size:.9rem;">No complaints filed.</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if stats.recent_notices %}
+    <div class="section-card">
+        <h3>{{ icon_megaphone(16) }} Latest Notices</h3>
+        <div class="notice-list">
+            {% for n in stats.recent_notices %}
+            <div class="notice-card" style="padding:14px;">
+                <h4 style="font-size:.9rem;">{{ n[1] }}</h4>
+                <div class="notice-meta">By {{ n[3] }} · {{ n[2] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

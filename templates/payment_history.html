@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_credit_card, icon_download %}
+{% block title %}Payment History — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_credit_card(20) }} Payment History</h2>
+        <a href="/export/payments" class="btn btn-secondary btn-sm">{{ icon_download(14) }} Export CSV</a>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:1fr 1fr;max-width:400px;margin-bottom:24px;">
+        <div class="stat-card"><div class="stat-value" style="color:var(--accent-green)">₹{{ "{:,}".format(summary[0]) }}</div><div class="stat-label">Total Amount</div></div>
+        <div class="stat-card"><div class="stat-value">{{ summary[1] }}</div><div class="stat-label">Transactions</div></div>
+    </div>
+
+    {% if data %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Student</th><th>Room</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Date</th></tr></thead>
+            <tbody>
+            {% for d in data %}
+            <tr><td class="name-cell">{{ d[1] }}</td><td>{{ d[2] }}</td><td class="amount-cell">₹{{ "{:,}".format(d[3]) }}</td><td>{{ d[4] }}</td><td><code style="font-size:.75rem;color:var(--accent-cyan);">{{ d[5] }}</code></td><td>{{ d[6] }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_credit_card(48) }}</div><p>No payments recorded yet.</p></div>{% endif %}
+</div>
+{% endblock %}

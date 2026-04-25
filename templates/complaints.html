@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_file_text, icon_plus %}
+{% block title %}Complaints — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_file_text(20) }} Complaints</h2>
+        <a href="/complaints/new" class="btn btn-primary btn-sm">{{ icon_plus(14) }} New Complaint</a>
+    </div>
+
+    {% if complaints %}
+    <div class="complaint-list">
+        {% for c in complaints %}
+        <div class="complaint-card">
+            <h4>{{ c[1] }}</h4>
+            <p class="complaint-desc">{{ c[2] }}</p>
+            <div class="complaint-footer">
+                <div><span class="status-badge {{ c[3] }}"><span class="status-dot"></span>{{ c[3] }}</span> · By {{ c[5] }} · {{ c[4] }}</div>
+                {% if role in ['admin', 'warden'] %}
+                <form method="POST" action="/complaints/update/{{ c[0] }}" class="complaint-actions">
+                    <select name="status">
+                        <option {{ 'selected' if c[3]=='open' }}>open</option>
+                        <option {{ 'selected' if c[3]=='in_progress' }}>in_progress</option>
+                        <option {{ 'selected' if c[3]=='resolved' }}>resolved</option>
+                    </select>
+                    <button class="btn btn-sm btn-secondary" type="submit">Update</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_file_text(48) }}</div><p>No complaints found.</p></div>{% endif %}
+</div>
+{% endblock %}

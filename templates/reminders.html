@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_mail, icon_send %}
+{% block title %}Reminders — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header"><h2>{{ icon_mail(20) }} Sent Reminders</h2></div>
+    {% if data %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Student</th><th>Phone</th><th>Type</th><th>Message</th><th>Sent At</th></tr></thead>
+            <tbody>
+            {% for r in data %}
+            <tr><td class="name-cell">{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td style="max-width:300px;font-size:.8rem;color:var(--text-secondary);">{{ r[4][:80] }}...</td><td>{{ r[5] }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_mail(48) }}</div><p>No reminders sent yet.</p></div>{% endif %}
+</div>
+{% endblock %}

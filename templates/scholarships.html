@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_graduation, icon_plus, icon_rupee %}
+{% block title %}Scholarships — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_graduation(20) }} Scholarships & Waivers</h2>
+    </div>
+
+    <div class="stat-card" style="margin-bottom:20px;text-align:center;">
+        <div class="stat-value" style="color:var(--accent-green)">₹{{ "{:,}".format(total_disbursed) }}</div>
+        <div class="stat-label">Total Disbursed</div>
+    </div>
+
+    <div class="section-card" style="margin-bottom:24px;">
+        <h3>{{ icon_plus(16) }} Apply Scholarship / Waiver</h3>
+        <form method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="student_id">Student</label>
+                    <select id="student_id" name="student_id" required style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;">
+                        {% for s in students %}<option value="{{ s[0] }}">{{ s[1] }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scholarship_type">Type</label>
+                    <select id="scholarship_type" name="scholarship_type" required style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.9rem;">
+                        <option>Merit Scholarship</option><option>Need-Based Scholarship</option><option>Sports Scholarship</option><option>Fee Waiver</option><option>Government Scholarship</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><label for="amount">Amount (₹)</label><input type="number" id="amount" name="amount" min="1" required></div>
+            <button type="submit" class="btn btn-success">{{ icon_graduation(14) }} Apply</button>
+        </form>
+    </div>
+
+    {% if records %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Student</th><th>Room</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+            <tbody>
+            {% for r in records %}
+            <tr><td class="name-cell">{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td class="amount-cell">₹{{ "{:,}".format(r[4]) }}</td><td>{{ r[5] }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_graduation(48) }}</div><p>No scholarships applied yet.</p></div>{% endif %}
+</div>
+{% endblock %}

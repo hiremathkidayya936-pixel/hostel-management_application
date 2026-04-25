@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_users, icon_shield_check %}
+{% block title %}Users — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header"><h2>{{ icon_users(20) }} User Management</h2></div>
+    {% if users %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for u in users %}
+            <tr>
+                <td class="name-cell">{{ u[1] }}</td>
+                <td>{{ u[2] }}</td>
+                <td><span class="status-badge" style="background:rgba(139,92,246,.12);color:#c4b5fd;">{{ u[3] }}</span></td>
+                <td>
+                    <form method="POST" action="/users/update-role/{{ u[0] }}" style="display:flex;gap:6px;">
+                        <select name="role" style="padding:4px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.78rem;">
+                            <option {{ 'selected' if u[3]=='student' }}>student</option>
+                            <option {{ 'selected' if u[3]=='warden' }}>warden</option>
+                            <option {{ 'selected' if u[3]=='admin' }}>admin</option>
+                        </select>
+                        <button class="btn btn-sm btn-secondary" type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><p>No users found.</p></div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hostel Management{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">
+        {% from "icons.html" import icon_home %}
+        <span class="logo-icon">{{ icon_home(22) }}</span>
+        <span>Hostel Management</span>
+    </a>
+    <div class="navbar-links">
+        {% from "icons.html" import icon_dashboard, icon_users, icon_door, icon_megaphone, icon_bar_chart, icon_user, icon_logout, icon_shield_check, icon_file_text %}
+        {% if session.user_role in ['admin', 'warden'] %}
+        <a href="/admin-portal" class="{{ 'active' if request.path == '/admin-portal' }}" title="Admin Control Center" style="background: #667eea; color: white; padding: 8px 12px; border-radius: 4px; font-weight: bold;">⚙️ ADMIN PORTAL</a>
+        <a href="/dashboard" class="{{ 'active' if request.path == '/dashboard' }}">{{ icon_dashboard(14) }} Dashboard</a>
+        <a href="/students" class="{{ 'active' if '/student' in request.path }}">{{ icon_users(14) }} Students</a>
+        <a href="/rooms" class="{{ 'active' if request.path == '/rooms' }}">{{ icon_door(14) }} Rooms</a>
+        <a href="/complaints" class="{{ 'active' if '/complaint' in request.path }}">{{ icon_file_text(14) }} Complaints</a>
+        <a href="/notices" class="{{ 'active' if '/notice' in request.path }}">{{ icon_megaphone(14) }} Notices</a>
+        <a href="/analytics" class="{{ 'active' if request.path == '/analytics' }}">{{ icon_bar_chart(14) }} Analytics</a>
+        {% else %}
+        <a href="/dashboard">{{ icon_dashboard(14) }} Dashboard</a>
+        <a href="/complaints">{{ icon_file_text(14) }} Complaints</a>
+        <a href="/notices">{{ icon_megaphone(14) }} Notices</a>
+        {% endif %}
+    </div>
+    <div class="navbar-user">
+        <a href="/profile" title="Profile">{{ icon_user(16) }} {{ session.user_name }}</a>
+        <a href="/logout" onclick="return confirmLogout()" title="Logout">{{ icon_logout(16) }}</a>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash-message {{ category }}">
+        <span>{{ message }}</span>
+        <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

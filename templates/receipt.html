@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_receipt, icon_printer, icon_check_circle %}
+{% block title %}Receipt — Hostel Management{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h2>{{ icon_receipt(20) }} Payment Receipt</h2>
+            <p style="color:var(--text-muted);font-size:.85rem;margin-top:4px;">Hostel Management System</p>
+        </div>
+        <div class="receipt-row"><span class="label">Student Name</span><span class="value">{{ student[0] }}</span></div>
+        <div class="receipt-row"><span class="label">Phone</span><span class="value">{{ student[1] }}</span></div>
+        <div class="receipt-row"><span class="label">Room</span><span class="value">{{ student[2] }}</span></div>
+        <hr class="form-divider">
+        <div class="receipt-row"><span class="label">Room Fee</span><span class="value">₹{{ "{:,}".format(student[3]) }}</span></div>
+        <div class="receipt-row"><span class="label">Mess Fee</span><span class="value">₹{{ "{:,}".format(student[4]) }}</span></div>
+        <div class="receipt-row"><span class="label">Gym Fee</span><span class="value">₹{{ "{:,}".format(student[5]) }}</span></div>
+        <div class="receipt-row"><span class="label">Donation</span><span class="value">₹{{ "{:,}".format(student[6]) }}</span></div>
+        <div class="receipt-total"><span>Total Paid</span><span style="color:var(--accent-green)">₹{{ "{:,}".format(student[7]) }}</span></div>
+        {% if txn %}
+        <div class="receipt-txn">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Transaction ID</span><code style="color:var(--accent-cyan)">{{ txn[0] }}</code></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Method</span><span>{{ txn[2] }}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Date</span><span>{{ txn[3] }}</span></div>
+        </div>
+        {% endif %}
+        <div style="display:flex;gap:10px;margin-top:20px;">
+            <button onclick="window.print()" class="btn btn-primary" style="flex:1;justify-content:center;">{{ icon_printer(14) }} Print</button>
+            <a href="/students" class="btn btn-secondary" style="flex:1;justify-content:center;">← Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

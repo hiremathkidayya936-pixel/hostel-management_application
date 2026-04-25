@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_dashboard, icon_users, icon_rupee, icon_clock, icon_door, icon_file_text, icon_megaphone, icon_trending_up, icon_alert_triangle, icon_plus, icon_settings %}
+{% block title %}Admin Portal — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <!-- Page Header -->
+    <div class="page-header" style="margin-bottom: 30px;">
+        <div>
+            <h1 style="font-size: 2.5em; margin: 0;">⚙️ ADMIN PORTAL</h1>
+            <p style="color: #666; margin-top: 5px; font-size: 1.1em;">Hostel Management System - Complete Control Center</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <span style="background: #007bff; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 500;">{{ role.upper() }}</span>
+            <span style="background: #28a745; color: white; padding: 8px 16px; border-radius: 20px; font-weight: 500;">{{ user_name }}</span>
+        </div>
+    </div>
+
+    <!-- Key Statistics -->
+    <div class="stats-grid" style="margin-bottom: 40px;">
+        <div class="stat-card">
+            <div class="stat-icon">{{ icon_users(24) }}</div>
+            <div class="stat-value">{{ stats.total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-green)">{{ icon_rupee(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-green)">₹{{ "{:,}".format(stats.total_collected) }}</div>
+            <div class="stat-label">Collected</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-yellow)">{{ icon_clock(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-yellow)">₹{{ "{:,}".format(stats.total_pending) }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-purple)">{{ icon_door(24) }}</div>
+            <div class="stat-value">{{ stats.available_rooms }}/{{ stats.total_rooms }}</div>
+            <div class="stat-label">Rooms Available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-red)">{{ icon_file_text(24) }}</div>
+            <div class="stat-value">{{ stats.open_complaints }}</div>
+            <div class="stat-label">Open Complaints</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:#ff6b6b">{{ icon_alert_triangle(24) }}</div>
+            <div class="stat-value">{{ stats.defaulters }}</div>
+            <div class="stat-label">Defaulters</div>
+        </div>
+    </div>
+
+    <!-- Admin Features Grid -->
+    <h2 style="margin-top: 40px; margin-bottom: 20px; font-size: 1.8em;">📋 Management Modules</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        
+        <!-- Student Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>👥 Student Management</h3>
+                    <p>Manage student records, details, and allocations</p>
+                </div>
+                <div style="font-size: 2.5em;">{{ icon_users(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/students" class="btn btn-primary btn-sm">View All</a>
+                <a href="/add_student" class="btn btn-success btn-sm">{{ icon_plus(14) }} Add New</a>
+            </div>
+        </div>
+
+        <!-- Payment Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>💰 Payment Processing</h3>
+                    <p>Process and track fee payments</p>
+                </div>
+                <div style="font-size: 2.5em; color: #28a745;">{{ icon_rupee(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/defaulters" class="btn btn-warning btn-sm">View Defaulters</a>
+                <a href="/analytics" class="btn btn-info btn-sm">Payment Analytics</a>
+            </div>
+        </div>
+
+        <!-- Room Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>🚪 Room Management</h3>
+                    <p>Manage hostel rooms and allocations</p>
+                </div>
+                <div style="font-size: 2.5em; color: #9c27b0;">{{ icon_door(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/rooms" class="btn btn-primary btn-sm">View Rooms</a>
+            </div>
+        </div>
+
+        <!-- Complaint Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>📝 Complaint Management</h3>
+                    <p>Handle and resolve student complaints</p>
+                </div>
+                <div style="font-size: 2.5em; color: #ff9800;">{{ icon_file_text(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/complaints" class="btn btn-primary btn-sm">View Complaints</a>
+                <a href="/complaints/new" class="btn btn-success btn-sm">{{ icon_plus(14) }} New</a>
+            </div>
+        </div>
+
+        <!-- Notice Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>📢 Announcements</h3>
+                    <p>Post notices and announcements</p>
+                </div>
+                <div style="font-size: 2.5em; color: #2196f3;">{{ icon_megaphone(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/notices" class="btn btn-primary btn-sm">View Notices</a>
+                <a href="/notices/new" class="btn btn-success btn-sm">{{ icon_plus(14) }} Post</a>
+            </div>
+        </div>
+
+        <!-- Analytics & Reports -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>📊 Analytics</h3>
+                    <p>View detailed financial reports</p>
+                </div>
+                <div style="font-size: 2.5em; color: #4caf50;">{{ icon_trending_up(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/analytics" class="btn btn-primary btn-sm">View Report</a>
+            </div>
+        </div>
+
+        <!-- Installment Plans -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>📅 Installment Plans</h3>
+                    <p>Create and manage payment plans</p>
+                </div>
+                <div style="font-size: 2.5em; color: #673ab7;">{{ icon_clock(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/students" class="btn btn-primary btn-sm">Select Student</a>
+            </div>
+        </div>
+
+        <!-- Scholarships & Waivers -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>🎓 Scholarships</h3>
+                    <p>Manage scholarships and fee waivers</p>
+                </div>
+                <div style="font-size: 2.5em; color: #e91e63;">{{ icon_plus(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/scholarships" class="btn btn-primary btn-sm">View All</a>
+            </div>
+        </div>
+
+        <!-- Reminders -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>🔔 Reminders</h3>
+                    <p>Send payment and other reminders</p>
+                </div>
+                <div style="font-size: 2.5em; color: #ff5722;">{{ icon_clock(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/reminders" class="btn btn-primary btn-sm">View Reminders</a>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>🔐 User Management</h3>
+                    <p>Manage admin and staff accounts</p>
+                </div>
+                <div style="font-size: 2.5em; color: #607d8b;">{{ icon_users(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/users" class="btn btn-primary btn-sm">View Users</a>
+            </div>
+        </div>
+
+        <!-- Audit Log -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>📋 Audit Log</h3>
+                    <p>Track all admin activities</p>
+                </div>
+                <div style="font-size: 2.5em; color: #795548;">{{ icon_file_text(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/audit_log" class="btn btn-primary btn-sm">View Log</a>
+            </div>
+        </div>
+
+        <!-- System Settings -->
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3>⚙️ System Settings</h3>
+                    <p>Configure system parameters</p>
+                </div>
+                <div style="font-size: 2.5em; color: #37474f;">{{ icon_settings(32) }}</div>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/dashboard" class="btn btn-primary btn-sm">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="section-card">
+        <h3>📊 Quick Status</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; border-left: 4px solid #2196f3;">
+                <div style="font-weight: bold; color: #555;">Pending Payments</div>
+                <div style="font-size: 2em; color: #f57c00; margin-top: 10px;">₹{{ "{:,}".format(stats.total_pending) }}</div>
+                <small style="color: #999;">Awaiting collection</small>
+            </div>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; border-left: 4px solid #4caf50;">
+                <div style="font-weight: bold; color: #555;">Collection Rate</div>
+                <div style="font-size: 2em; color: #4caf50; margin-top: 10px;">{{ stats.collection_rate }}%</div>
+                <small style="color: #999;">Overall efficiency</small>
+            </div>
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; border-left: 4px solid #e91e63;">
+                <div style="font-weight: bold; color: #555;">Defaulters</div>
+                <div style="font-size: 2em; color: #d32f2f; margin-top: 10px;">{{ stats.defaulters }}</div>
+                <small style="color: #999;">Overdue payments</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-card {
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .admin-card:hover {
+        border-color: #2196f3;
+        box-shadow: 0 4px 16px rgba(33,150,243,0.2);
+        transform: translateY(-2px);
+    }
+
+    .admin-card h3 {
+        margin: 0 0 8px 0;
+        color: #333;
+        font-size: 1.2em;
+    }
+
+    .admin-card p {
+        margin: 0;
+        color: #666;
+        font-size: 0.95em;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 30px;
+        border-radius: 10px;
+        color: white;
+    }
+
+    .page-header h1 {
+        color: white;
+    }
+
+    .page-header p {
+        color: rgba(255,255,255,0.9);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .stat-icon {
+        color: #2196f3;
+        margin-bottom: 10px;
+    }
+
+    .stat-value {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #333;
+        margin: 10px 0;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.95em;
+    }
+
+    .section-card {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .section-card h3 {
+        margin-top: 0;
+        color: #333;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-primary {
+        background: #2196f3;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #1976d2;
+    }
+
+    .btn-success {
+        background: #4caf50;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #388e3c;
+    }
+
+    .btn-warning {
+        background: #ff9800;
+        color: white;
+    }
+
+    .btn-warning:hover {
+        background: #e65100;
+    }
+
+    .btn-info {
+        background: #00bcd4;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background: #0097a7;
+    }
+
+    .btn-sm {
+        font-size: 0.9em;
+        padding: 6px 12px;
+    }
+</style>
+{% endblock %}

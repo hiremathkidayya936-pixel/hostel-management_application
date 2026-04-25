@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_pencil, icon_check_circle %}
+{% block title %}Edit Student — Hostel Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{{ icon_pencil(20) }} Edit Student</h2>
+        <p class="form-subtitle">Update details for <strong>{{ data[0] }}</strong></p>
+        <form method="POST">
+            <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" value="{{ data[0] }}" required></div>
+            <div class="form-row">
+                <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" value="{{ data[1] }}" required></div>
+                <div class="form-group"><label for="room">Room No</label><input type="text" id="room" name="room" value="{{ data[2] }}" required></div>
+            </div>
+            <hr class="form-divider">
+            <div class="form-row">
+                <div class="form-group"><label for="room_fee">Room Fee (₹)</label><input type="number" id="room_fee" name="room_fee" value="{{ data[3] }}" oninput="calculateTotal()" required></div>
+                <div class="form-group"><label for="mess_fee">Mess Fee (₹)</label><input type="number" id="mess_fee" name="mess_fee" value="{{ data[4] }}" oninput="calculateTotal()" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="gym_fee">Gym Fee (₹)</label><input type="number" id="gym_fee" name="gym_fee" value="{{ data[5] }}" oninput="calculateTotal()" required></div>
+                <div class="form-group"><label for="donation">Donation (₹)</label><input type="number" id="donation" name="donation" value="{{ data[6] }}" oninput="calculateTotal()"></div>
+            </div>
+            <div class="form-group"><label for="total">Total (₹)</label><input type="text" id="total" readonly value="₹{{ '{:,}'.format(data[7]) }}"></div>
+            <div class="form-group"><label for="due_date">Due Date</label><input type="date" id="due_date" name="due_date" value="{{ data[8] }}" required></div>
+            <button type="submit" class="btn btn-success">{{ icon_check_circle(16) }} Save Changes</button>
+        </form>
+        <a href="/student/{{ id }}" class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:10px;">← Cancel</a>
+    </div>
+</div>
+{% endblock %}

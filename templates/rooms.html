@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_door, icon_plus, icon_trash %}
+{% block title %}Rooms — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_door(20) }} Room Management</h2>
+    </div>
+
+    {% if session.user_role == 'admin' %}
+    <div class="section-card" style="margin-bottom:24px;">
+        <h3>{{ icon_plus(16) }} Add Room</h3>
+        <form method="POST" action="/rooms/add" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+            <div class="form-group" style="margin:0;flex:1;min-width:120px;"><label for="room_no">Room No</label><input type="text" id="room_no" name="room_no" placeholder="e.g. A-101" required></div>
+            <div class="form-group" style="margin:0;flex:1;min-width:120px;"><label for="room_type">Type</label><select id="room_type" name="room_type"><option>Single</option><option>Double</option><option>Triple</option></select></div>
+            <div class="form-group" style="margin:0;flex:1;min-width:100px;"><label for="capacity">Capacity</label><input type="number" id="capacity" name="capacity" value="1" min="1" required></div>
+            <div class="form-group" style="margin:0;flex:1;min-width:100px;"><label for="floor">Floor</label><input type="number" id="floor" name="floor" value="1" min="0" required></div>
+            <button class="btn btn-primary btn-sm" type="submit">{{ icon_plus(14) }} Add</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if rooms %}
+    <div class="room-grid">
+        {% for r in rooms %}
+        <div class="room-card">
+            <h4>Room {{ r[1] }}</h4>
+            <div class="room-meta">{{ r[2] }} · Capacity: {{ r[3] }} · Floor {{ r[5] }}<br>Occupied: {{ r[4] }}/{{ r[3] }}</div>
+            <span class="status-badge {{ r[6] }}"><span class="status-dot"></span>{{ r[6] }}</span>
+            {% if session.user_role in ['admin', 'warden'] %}
+            <div class="room-actions" style="margin-top:10px;">
+                <form method="POST" action="/rooms/update/{{ r[0] }}" style="display:flex;gap:4px;">
+                    <select name="status" style="padding:4px 8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-input);color:var(--text-primary);font-size:.78rem;">
+                        <option {{ 'selected' if r[6]=='available' }}>available</option>
+                        <option {{ 'selected' if r[6]=='occupied' }}>occupied</option>
+                        <option {{ 'selected' if r[6]=='maintenance' }}>maintenance</option>
+                    </select>
+                    <button class="btn btn-sm btn-secondary" type="submit">Update</button>
+                </form>
+                {% if session.user_role == 'admin' %}<a href="/rooms/delete/{{ r[0] }}" class="btn-icon delete" onclick="return confirmDelete()">{{ icon_trash(14) }}</a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_door(48) }}</div><p>No rooms added yet.</p></div>{% endif %}
+</div>
+{% endblock %}

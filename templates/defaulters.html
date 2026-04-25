@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_alert_triangle, icon_send, icon_download, icon_credit_card %}
+{% block title %}Defaulters — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_alert_triangle(20) }} Fee Defaulters</h2>
+        <div style="display:flex;gap:8px;">
+            <form method="POST" action="/send-bulk-reminders" style="display:inline;"><button class="btn btn-danger btn-sm" type="submit" onclick="return confirm('Send reminders to all defaulters?')">{{ icon_send(14) }} Bulk Reminder</button></form>
+            <a href="/export/defaulters" class="btn btn-secondary btn-sm">{{ icon_download(14) }} Export CSV</a>
+        </div>
+    </div>
+
+    <div class="stat-card" style="margin-bottom:20px;text-align:center;">
+        <div class="stat-value" style="color:var(--accent-red)">₹{{ "{:,}".format(total_overdue) }}</div>
+        <div class="stat-label">Total Overdue Amount</div>
+    </div>
+
+    {% if data %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Amount</th><th>Due Date</th><th>Days Overdue</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for d in data %}
+            <tr>
+                <td class="name-cell"><a href="/student/{{ d[0] }}" style="color:inherit">{{ d[1] }}</a></td>
+                <td>{{ d[2] }}</td><td>{{ d[3] }}</td>
+                <td class="amount-cell">₹{{ "{:,}".format(d[4]) }}</td>
+                <td>{{ d[5] }}</td>
+                <td><span class="status-badge overdue"><span class="status-dot"></span>{{ d[7] }} days</span></td>
+                <td style="display:flex;gap:6px;">
+                    <a href="/pay/{{ d[0] }}/process" class="btn btn-sm btn-success">{{ icon_credit_card(12) }} Pay</a>
+                    <form method="POST" action="/send-reminder/{{ d[0] }}" style="display:inline;"><button class="btn btn-sm btn-secondary" type="submit">{{ icon_send(12) }}</button></form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_alert_triangle(48) }}</div><p>No defaulters! All fees are up to date.</p></div>{% endif %}
+</div>
+{% endblock %}

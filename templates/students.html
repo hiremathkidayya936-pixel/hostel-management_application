@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_users, icon_plus, icon_pencil, icon_credit_card, icon_trash, icon_search %}
+{% block title %}Students — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_users(20) }} Student Management</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <a href="/add_student" class="btn btn-primary btn-sm">{{ icon_plus(14) }} Add Student</a>
+        </div>
+    </div>
+    <form class="search-bar">
+        <input type="text" name="search" placeholder="Search by name or room..." value="{{ search }}">
+        <button class="btn btn-secondary btn-sm" type="submit">{{ icon_search(14) }} Search</button>
+    </form>
+    {% if data %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Fee</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for d in data %}
+            <tr>
+                <td class="name-cell"><a href="/student/{{ d[0] }}" style="color:inherit;text-decoration:none;">{{ d[1] }}</a></td>
+                <td>{{ d[2] }}</td><td>{{ d[3] }}</td><td class="amount-cell">₹{{ "{:,}".format(d[4]) }}</td>
+                <td><span class="status-badge {{ 'paid' if d[5]=='Paid' else 'pending' }}"><span class="status-dot"></span>{{ d[5] }}</span></td>
+                <td>{{ d[6] }}</td>
+                <td style="display:flex;gap:6px;">
+                        <a href="/student/{{ d[0] }}/edit" class="btn-icon" title="Edit" style="border-color:var(--accent-purple);">{{ icon_pencil(14) }}</a>
+                        {% if d[5] == 'Pending' %}<a href="/pay/{{ d[0] }}/process" class="btn-icon pay" title="Pay" onclick="return confirmPayment()">{{ icon_credit_card(14) }}</a>{% endif %}
+                        <a href="/delete/{{ d[0] }}" class="btn-icon delete" title="Delete" onclick="return confirmDelete()">{{ icon_trash(14) }}</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="empty-state"><div class="empty-icon">{{ icon_users(48) }}</div><p>No students found.</p></div>{% endif %}
+</div>
+{% endblock %}

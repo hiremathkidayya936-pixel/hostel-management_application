@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_bar_chart, icon_rupee, icon_trending_up, icon_alert_triangle, icon_download, icon_credit_card %}
+{% block title %}Analytics — Hostel Management{% endblock %}
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>{{ icon_bar_chart(20) }} Financial Analytics</h2>
+        <div style="display:flex;gap:8px;">
+            <a href="/export/students" class="btn btn-secondary btn-sm">{{ icon_download(14) }} Students CSV</a>
+            <a href="/export/payments" class="btn btn-secondary btn-sm">{{ icon_download(14) }} Payments CSV</a>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-green)">{{ icon_rupee(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-green)">₹{{ "{:,}".format(total_paid) }}</div>
+            <div class="stat-label">Total Collected</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-yellow)">{{ icon_rupee(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-yellow)">₹{{ "{:,}".format(total_pending) }}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">{{ icon_rupee(24) }}</div>
+            <div class="stat-value">₹{{ "{:,}".format(total_revenue) }}</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color:var(--accent-cyan)">{{ icon_trending_up(24) }}</div>
+            <div class="stat-value" style="color:var(--accent-cyan)">{{ efficiency }}%</div>
+            <div class="stat-label">Collection Rate</div>
+        </div>
+    </div>
+
+    {% if fee_breakdown %}
+    <div class="section-card">
+        <h3>{{ icon_rupee(16) }} Fee Breakdown</h3>
+        <div class="fee-breakdown">
+            <div class="fee-item"><span class="fee-label">Room Fees</span><span class="fee-amount">₹{{ "{:,}".format(fee_breakdown[0]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Mess Fees</span><span class="fee-amount">₹{{ "{:,}".format(fee_breakdown[1]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Gym Fees</span><span class="fee-amount">₹{{ "{:,}".format(fee_breakdown[2]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Donations</span><span class="fee-amount">₹{{ "{:,}".format(fee_breakdown[3]) }}</span></div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if methods %}
+    <div class="section-card">
+        <h3>{{ icon_credit_card(16) }} Payment Methods</h3>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Method</th><th>Count</th><th>Total</th></tr></thead>
+                <tbody>
+                {% for m in methods %}
+                <tr><td class="name-cell">{{ m[0] }}</td><td>{{ m[1] }}</td><td class="amount-cell">₹{{ "{:,}".format(m[2]) }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if recent_txns %}
+    <div class="section-card">
+        <h3>{{ icon_credit_card(16) }} Recent Transactions</h3>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Student</th><th>Amount</th><th>Method</th><th>Txn ID</th><th>Date</th></tr></thead>
+                <tbody>
+                {% for t in recent_txns %}
+                <tr><td class="name-cell">{{ t[1] }}</td><td class="amount-cell">₹{{ "{:,}".format(t[2]) }}</td><td>{{ t[3] }}</td><td><code style="font-size:.75rem;color:var(--accent-cyan);">{{ t[4] }}</code></td><td>{{ t[5] }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if defaulters %}
+    <div class="section-card">
+        <h3>{{ icon_alert_triangle(16) }} Defaulters ({{ defaulters|length }})</h3>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead><tr><th>Name</th><th>Room</th><th>Amount</th><th>Due Date</th></tr></thead>
+                <tbody>
+                {% for d in defaulters %}
+                <tr><td class="name-cell">{{ d[1] }}</td><td>{{ d[2] }}</td><td class="amount-cell">₹{{ "{:,}".format(d[3]) }}</td><td>{{ d[4] }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

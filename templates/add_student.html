@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_plus, icon_check_circle %}
+{% block title %}Add Student — Hostel Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{{ icon_plus(20) }} Add New Student</h2>
+        <p class="form-subtitle">Register a new student and set their fee structure.</p>
+        <form method="POST">
+            <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required></div>
+            <div class="form-row">
+                <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="10-digit number" required></div>
+                <div class="form-group"><label for="room">Room No</label><input type="text" id="room" name="room" placeholder="e.g. A-101" required></div>
+            </div>
+            <hr class="form-divider">
+            <div class="form-row">
+                <div class="form-group"><label for="room_fee">Room Fee (₹)</label><input type="number" id="room_fee" name="room_fee" placeholder="0" oninput="calculateTotal()" required></div>
+                <div class="form-group"><label for="mess_fee">Mess Fee (₹)</label><input type="number" id="mess_fee" name="mess_fee" placeholder="0" oninput="calculateTotal()" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label for="gym_fee">Gym Fee (₹)</label><input type="number" id="gym_fee" name="gym_fee" placeholder="0" oninput="calculateTotal()" required></div>
+                <div class="form-group"><label for="donation">Donation (₹)</label><input type="number" id="donation" name="donation" placeholder="0" oninput="calculateTotal()"></div>
+            </div>
+            <div class="form-group"><label for="total">Total (₹)</label><input type="text" id="total" readonly placeholder="Auto-calculated"></div>
+            <div class="form-group"><label for="due_date">Due Date</label><input type="date" id="due_date" name="due_date" required></div>
+            <button type="submit" class="btn btn-success" style="width:100%;justify-content:center;">{{ icon_check_circle(16) }} Add Student</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

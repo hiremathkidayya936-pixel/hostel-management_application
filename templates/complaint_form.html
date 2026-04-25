@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_file_text, icon_send %}
+{% block title %}File Complaint — Hostel Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{{ icon_file_text(20) }} File a Complaint</h2>
+        <p class="form-subtitle">Describe your issue and we'll look into it.</p>
+        <form method="POST">
+            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="e.g. Water leakage in room" required></div>
+            <div class="form-group"><label for="description">Description</label><textarea id="description" name="description" rows="5" placeholder="Describe the issue in detail..." class="form-textarea"></textarea></div>
+            <button type="submit" class="btn btn-primary">{{ icon_send(16) }} Submit Complaint</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

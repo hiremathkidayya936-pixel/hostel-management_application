@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_user, icon_lock, icon_check_circle %}
+{% block title %}Profile — Hostel Management{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-card" style="max-width:480px;">
+        <div class="profile-header" style="margin-bottom:24px;">
+            <div class="profile-avatar">{{ user[0][0] | upper }}</div>
+            <div>
+                <div class="profile-name">{{ user[0] }}</div>
+                <div class="profile-meta">{{ user[1] }} · <span class="status-badge" style="background:rgba(139,92,246,.12);color:#c4b5fd;">{{ user[2] }}</span></div>
+            </div>
+        </div>
+
+        <div class="section-card" style="margin-bottom:20px;">
+            <h3>{{ icon_user(16) }} Update Profile</h3>
+            <form method="POST">
+                <input type="hidden" name="action" value="update_profile">
+                <div class="form-group"><label for="name">Display Name</label><input type="text" id="name" name="name" value="{{ user[0] }}" required></div>
+                <button type="submit" class="btn btn-primary btn-sm">{{ icon_check_circle(14) }} Save</button>
+            </form>
+        </div>
+
+        <div class="section-card">
+            <h3>{{ icon_lock(16) }} Change Password</h3>
+            <form method="POST">
+                <input type="hidden" name="action" value="change_password">
+                <div class="form-group"><label for="current_password">Current Password</label><input type="password" id="current_password" name="current_password" required></div>
+                <div class="form-group"><label for="new_password">New Password</label><input type="password" id="new_password" name="new_password" required minlength="6"></div>
+                <div class="form-group"><label for="confirm_password">Confirm New Password</label><input type="password" id="confirm_password" name="confirm_password" required minlength="6"></div>
+                <button type="submit" class="btn btn-success btn-sm">{{ icon_lock(14) }} Update Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

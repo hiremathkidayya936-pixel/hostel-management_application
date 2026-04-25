@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon_user, icon_pencil, icon_credit_card, icon_clipboard %}
+{% block title %}{{ data[0] }} — Hostel Management{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">{{ data[0][0] | upper }}</div>
+            <div>
+                <div class="profile-name">{{ data[0] }}</div>
+                <div class="profile-meta">{{ data[1] }} · Room {{ data[2] }}</div>
+            </div>
+        </div>
+        <div class="fee-breakdown">
+            <div class="fee-item"><span class="fee-label">Room Fee</span><span class="fee-amount">₹{{ "{:,}".format(data[3]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Mess Fee</span><span class="fee-amount">₹{{ "{:,}".format(data[4]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Gym Fee</span><span class="fee-amount">₹{{ "{:,}".format(data[5]) }}</span></div>
+            <div class="fee-item"><span class="fee-label">Donation</span><span class="fee-amount">₹{{ "{:,}".format(data[6]) }}</span></div>
+        </div>
+        <div class="fee-total"><span>Total Fee</span><span>₹{{ "{:,}".format(data[7]) }}</span></div>
+        <div class="profile-info-row"><span class="info-label">Due Date</span><span class="info-value">{{ data[8] }}</span></div>
+        <div class="profile-info-row"><span class="info-label">Payment Status</span><span class="status-badge {{ 'paid' if data[9]=='Paid' else 'pending' }}"><span class="status-dot"></span>{{ data[9] }}</span></div>
+        <div class="profile-actions">
+            <a href="/student/{{ id }}/edit" class="btn btn-secondary">{{ icon_pencil(14) }} Edit</a>
+            {% if data[9] == 'Pending' %}<a href="/pay/{{ id }}/process" class="btn btn-success">{{ icon_credit_card(14) }} Process Payment</a>{% endif %}
+            <a href="/installments/{{ id }}" class="btn btn-secondary">{{ icon_clipboard(14) }} Installments</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
